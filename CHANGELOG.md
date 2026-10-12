@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.1.0 - 2026-10-12
+
+- Hide the new floating "Ask ChatGPT" selection popup introduced by the updated UI.
+- Retain the original selection-anchor selector for older interfaces.
+- Keep selection and copying intact with language-independent CSS only.
+
 ## 1.0.0 - 2026-09-12
 
 - Initial release.

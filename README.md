@@ -15,7 +15,8 @@ The menu containing actions such as:
 - **Share selection**
 
 Button labels vary with the ChatGPT interface language. The script therefore
-targets the menu's dedicated selection anchor rather than translated text.
+targets the menu's selection anchor or dedicated floating portal structure
+rather than translated text.
 
 ## Install
 
@@ -45,17 +46,22 @@ has changed.
 
 ## How it works
 
-ChatGPT renders the selection toolbar as a direct child of `<body>` and assigns
-it the dedicated CSS anchor `--targeted-action-selection`. The userscript adds
-one CSS rule at `document-start` that hides only that anchored element. This
-keeps the implementation small and avoids observing or modifying conversation
-content.
+The userscript adds one CSS rule at `document-start`. It supports both the
+original `--targeted-action-selection` anchor and the October 2026 interface's
+body-level `contents` portal. The newer selector requires the floating menu's
+pointer-event classes, clamped horizontal positioning, upward translation, and
+presentation wrapper with a direct button child. It does not depend on language
+or generated class names and does not observe or modify conversation content.
+
+If ChatGPT changes that structure again, the selector may need another update.
 
 ## Verification
 
-Version 1.0.0 was checked against the live ChatGPT interface in Brave. The
-selector matched exactly one visible element containing the three selection
-actions, while the browser's text selection remained intact.
+Version 1.1.0 was checked against the live German ChatGPT interface in Brave on
+2026-10-12. The old selector matched zero elements; the new selector matched
+exactly one selection popup. With the updated CSS, the popup was hidden while
+text selection and the composer remained available. See the release notes for
+validation details.
 
 Run the local validation with:
 
