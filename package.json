@@ -1,6 +1,6 @@
 {
   "name": "chatgpt-selection-popup-blocker",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Hide ChatGPT's floating selection action menu without changing anything else.",
   "scripts": {

@@ -30,11 +30,14 @@ function injectedCSS() {
     return css;
 }
 
-test('injects legacy and current portal selectors in one CSS rule', () => {
+test('injects all supported selection toolbar selectors in one CSS rule', () => {
     const css = injectedCSS();
     assert.match(css, /body > div\.contents > div\.fixed\.pointer-events-none\.w-max\.z-50/);
     assert.ok(css.includes('[style*="translateX(clamp("][style*="translateY(-100%)"]'));
-    assert.ok(css.includes(':has(> div[role="presentation"].pointer-events-auto > button)'));
+    assert.ok(css.includes(
+        'body > div.contents > div.fixed.pointer-events-none.z-floating-chat-annotation' +
+        ':has(> div[role="presentation"].pointer-events-auto > button),\n'
+    ));
     assert.match(css, /display: none !important/);
 });
 

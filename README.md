@@ -11,6 +11,7 @@ usual. No other ChatGPT controls or page elements are changed.
 The menu containing actions such as:
 
 - **Ask ChatGPT**
+- **Comment**
 - **Write**
 - **Share selection**
 
@@ -46,12 +47,11 @@ has changed.
 
 ## How it works
 
-The userscript adds one CSS rule at `document-start`. It supports both the
-original `--targeted-action-selection` anchor and the October 2026 interface's
-body-level `contents` portal. The newer selector requires the floating menu's
-pointer-event classes, clamped horizontal positioning, upward translation, and
-presentation wrapper with a direct button child. It does not depend on language
-or generated class names and does not observe or modify conversation content.
+The userscript adds one CSS rule at `document-start`. It targets the current
+selection toolbar by its `z-floating-chat-annotation` class and button wrapper,
+regardless of where ChatGPT positions it. It also supports the original
+`--targeted-action-selection` anchor and the October 2026 portal. The rule
+does not depend on translated labels or modify conversation content.
 
 If ChatGPT changes that structure again, the selector may need another update.
 
